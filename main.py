@@ -33,6 +33,10 @@ TOOLS = {
         "name": "News Recon",
         "path": BASE_DIR / "tools" / "news_recon" / "news_recon.py",
     },
+    "dns": {
+        "name": "DNS Recon",
+        "path": BASE_DIR / "tools" / "dns_recon" / "dns_recon.py",
+    },
 }
 
 
@@ -156,6 +160,7 @@ class NetRunner(App):
                         ("WiFi Recon", "wifi"),
                         ("Net Recon", "net"),
                         ("News Recon", "news"),
+                        ("DNS Recon", "dns"),
                     ],
                     value="wifi",
                     id="tool"
@@ -163,7 +168,7 @@ class NetRunner(App):
 
                 yield Input(
                     value="[REDACTED]",
-                    placeholder="Network CIDR",
+                    placeholder="Network CIDR / Domain",
                     id="network"
                 )
 
@@ -245,7 +250,9 @@ class NetRunner(App):
     def start_tool(self):
 
         if self.running:
-            self.write_log("[yellow]Uma ferramenta já está em execução.[/yellow]")
+            self.write_log(
+                "[yellow]Uma ferramenta já está em execução.[/yellow]"
+            )
             return
 
         selected = self.query_one("#tool", Select).value
@@ -264,7 +271,6 @@ class NetRunner(App):
             return
 
         self.running = True
-
         self.query_one("#output", RichLog).clear()
 
         self.write_log(
@@ -284,8 +290,6 @@ class NetRunner(App):
 
     def run_process(self, tool, selected, network):
 
-        process = None
-
         try:
             process = subprocess.Popen(
                 ["python", str(tool["path"])],
@@ -299,12 +303,11 @@ class NetRunner(App):
 
             self.process = process
 
-            if selected == "net":
+            if selected in ("net", "dns"):
                 process.stdin.write(network + "\n")
                 process.stdin.flush()
 
-            if process.stdin:
-                process.stdin.close()
+            process.stdin.close()
 
             for line in process.stdout:
                 if not self.running:
