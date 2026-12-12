@@ -171,7 +171,7 @@ class NetRunner(App):
                 )
 
                 yield Input(
-                    value="[REDACTED]",
+                    value="",
                     placeholder="Network CIDR / Domain",
                     id="network"
                 )
