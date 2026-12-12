@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 
 import subprocess
@@ -16,6 +15,12 @@ from textual.widgets import (
     Static,
     Input,
 )
+
+from core.ai_engine import AIEngine
+from tools.net_recon.net_recon import scan_network
+from tools.wifi_recon.wifi_recon import scan_wifi
+from tools.dns_recon.dns_recon import scan_domain
+
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -70,24 +75,20 @@ class NetRunner(App):
     #menu {
         width: 100%;
         height: auto;
-        max-height: 15;
+        max-height: 28;
+        overflow-y: auto;
         border: round #08734d;
         padding: 0 1;
         margin: 0 1;
     }
 
-    #menu-title {
+    #menu-title, #ai-title {
         color: #00ff9c;
         text-style: bold;
         height: 1;
     }
 
-    #tool {
-        width: 100%;
-        margin-bottom: 1;
-    }
-
-    #network {
+    #tool, #network, #prompt {
         width: 100%;
         margin-bottom: 1;
     }
@@ -99,6 +100,18 @@ class NetRunner(App):
     }
 
     #buttons Button {
+        width: 1fr;
+        min-width: 8;
+        margin: 0 1;
+    }
+
+    #ai-buttons {
+        width: 100%;
+        height: 3;
+        align: center middle;
+    }
+
+    #ai-buttons Button {
         width: 1fr;
         min-width: 8;
         margin: 0 1;
@@ -139,6 +152,7 @@ class NetRunner(App):
         super().__init__()
         self.process = None
         self.running = False
+        self.ai = AIEngine("AUTO")
 
     def compose(self) -> ComposeResult:
 
@@ -201,6 +215,34 @@ class NetRunner(App):
                     )
 
                 yield Static(
+                    "NEURAL CORE // OFFLINE",
+                    id="ai-title"
+                )
+
+                yield Input(
+                    placeholder="Digite sua pergunta para a IA...",
+                    id="prompt"
+                )
+
+                with Horizontal(id="ai-buttons"):
+                    yield Button(
+                        "ASK AI",
+                        id="ask",
+                        variant="success"
+                    )
+
+                    yield Button(
+                        "AI STATUS",
+                        id="ai-status"
+                    )
+
+                    yield Button(
+                        "CLEAR CTX",
+                        id="clear-context",
+                        variant="warning"
+                    )
+
+                yield Static(
                     "STATUS: IDLE",
                     id="status"
                 )
@@ -223,7 +265,8 @@ class NetRunner(App):
 
     def on_mount(self):
         self.write_log("[bold green]NETRUNNER initialized.[/bold green]")
-        self.write_log("Select a tool and press EXECUTE.")
+        self.write_log("[bold green]NEURAL CORE ONLINE.[/bold green]")
+        self.write_log("Select a tool or ask the Neural Core.")
 
     def write_log(self, message):
         self.query_one("#output", RichLog).write(message)
@@ -251,6 +294,42 @@ class NetRunner(App):
             self.stop_tool()
             self.exit()
 
+        elif button == "ask":
+            self.ask_ai()
+
+        elif button == "ai-status":
+            self.show_ai_status()
+
+        elif button == "clear-context":
+            self.ai.clear_context()
+            self.write_log(
+                "[yellow]NEURAL CORE: Contexto apagado.[/yellow]"
+            )
+
+    def ask_ai(self):
+
+        prompt = self.query_one("#prompt", Input).value.strip()
+
+        if not prompt:
+            self.write_log("[yellow]Digite uma pergunta.[/yellow]")
+            return
+
+        response = self.ai.ask(prompt)
+
+        self.write_log(f"\n[bold cyan]YOU:[/bold cyan] {prompt}")
+        self.write_log(f"[bold green]NEURAL CORE:[/bold green] {response}")
+
+        self.query_one("#prompt", Input).value = ""
+
+    def show_ai_status(self):
+
+        status = self.ai.get_status()
+
+        self.write_log("\n[bold cyan]NEURAL CORE STATUS[/bold cyan]")
+
+        for key, value in status.items():
+            self.write_log(f"{key}: {value}")
+
     def start_tool(self):
 
         if self.running:
@@ -271,6 +350,12 @@ class NetRunner(App):
         if not tool["path"].exists():
             self.write_log(
                 f"[red]Arquivo não encontrado: {tool['path']}[/red]"
+            )
+            return
+
+        if selected in ("net", "dns") and not network:
+            self.write_log(
+                "[yellow]Informe a rede CIDR ou domínio antes de executar.[/yellow]"
             )
             return
 
@@ -295,53 +380,229 @@ class NetRunner(App):
     def run_process(self, tool, selected, network):
 
         try:
-            process = subprocess.Popen(
-                ["python", str(tool["path"])],
-                cwd=str(BASE_DIR),
-                stdin=subprocess.PIPE,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                text=True,
-                bufsize=1
-            )
 
-            self.process = process
-
-            if selected in ("net", "dns"):
-                process.stdin.write(network + "\n")
-                process.stdin.flush()
-
-            process.stdin.close()
-
-            for line in process.stdout:
-                if not self.running:
-                    break
+            # NET RECON
+            if selected == "net":
 
                 self.call_from_thread(
                     self.write_log,
-                    line.rstrip()
+                    "[cyan]Executando reconhecimento de rede...[/cyan]"
                 )
 
-            return_code = process.wait()
+                result = scan_network(
+                    network=network,
+                    display=False
+                )
 
-            if return_code == 0:
+                if result:
+
+                    self.ai.load_context("network_recon", result)
+
+                    self.call_from_thread(
+                        self.write_log,
+                        "[bold green]NET RECON concluído.[/bold green]"
+                    )
+
+                    self.call_from_thread(
+                        self.write_log,
+                        f"Rede: {result['network']}"
+                    )
+
+                    self.call_from_thread(
+                        self.write_log,
+                        f"Gateway: {result['gateway'] or 'Não identificado'}"
+                    )
+
+                    self.call_from_thread(
+                        self.write_log,
+                        f"Dispositivos: {result['devices']}"
+                    )
+
+                    self.call_from_thread(
+                        self.write_log,
+                        f"Portas abertas: {result['total_open_ports']}"
+                    )
+
+                    self.call_from_thread(
+                        self.write_log,
+                        "[bold green]Resultado carregado no Neural Core.[/bold green]"
+                    )
+
+                else:
+                    self.call_from_thread(
+                        self.write_log,
+                        "[yellow]Net Recon não retornou resultados.[/yellow]"
+                    )
+
+            # WIFI RECON
+            elif selected == "wifi":
+
                 self.call_from_thread(
                     self.write_log,
-                    "\n[bold green]Operation completed.[/bold green]"
+                    "[cyan]Executando reconhecimento Wi-Fi...[/cyan]"
                 )
+
+                result = scan_wifi(display=False)
+
+                if result:
+
+                    self.ai.load_context("wifi_recon", result)
+
+                    networks = result["networks"]
+
+                    high_risk = sum(
+                        1 for net in networks
+                        if net["risk"] == "high"
+                    )
+
+                    medium_risk = sum(
+                        1 for net in networks
+                        if net["risk"] == "medium"
+                    )
+
+                    self.call_from_thread(
+                        self.write_log,
+                        "[bold green]WIFI RECON concluído.[/bold green]"
+                    )
+
+                    self.call_from_thread(
+                        self.write_log,
+                        f"Redes encontradas: {result['total_networks']}"
+                    )
+
+                    self.call_from_thread(
+                        self.write_log,
+                        f"Riscos altos: {high_risk}"
+                    )
+
+                    self.call_from_thread(
+                        self.write_log,
+                        f"Riscos médios: {medium_risk}"
+                    )
+
+                    self.call_from_thread(
+                        self.write_log,
+                        "[bold green]Resultado carregado no Neural Core.[/bold green]"
+                    )
+
+                else:
+                    self.call_from_thread(
+                        self.write_log,
+                        "[yellow]WiFi Recon não retornou resultados.[/yellow]"
+                    )
+
+            # DNS RECON
+            elif selected == "dns":
+
+                self.call_from_thread(
+                    self.write_log,
+                    "[cyan]Executando reconhecimento DNS...[/cyan]"
+                )
+
+                result = scan_domain(
+                    domain=network,
+                    display=False
+                )
+
+                if result and result["status"] == "completed":
+
+                    self.ai.load_context("dns_recon", result)
+
+                    self.call_from_thread(
+                        self.write_log,
+                        "[bold green]DNS RECON concluído.[/bold green]"
+                    )
+
+                    self.call_from_thread(
+                        self.write_log,
+                        f"Domínio: {result['domain']}"
+                    )
+
+                    self.call_from_thread(
+                        self.write_log,
+                        f"Registros encontrados: {result['total_records']}"
+                    )
+
+                    self.call_from_thread(
+                        self.write_log,
+                        f"SPF: {'FOUND' if result['spf'] else 'NOT FOUND'}"
+                    )
+
+                    self.call_from_thread(
+                        self.write_log,
+                        f"DMARC: {'FOUND' if result['dmarc'] else 'NOT FOUND'}"
+                    )
+
+                    self.call_from_thread(
+                        self.write_log,
+                        f"Erros de consulta: {len(result['errors'])}"
+                    )
+
+                    self.call_from_thread(
+                        self.write_log,
+                        "[bold green]Resultado carregado no Neural Core.[/bold green]"
+                    )
+
+                elif result:
+                    self.call_from_thread(
+                        self.write_log,
+                        f"[yellow]Domínio não encontrado: {result['domain']}[/yellow]"
+                    )
+
+                else:
+                    self.call_from_thread(
+                        self.write_log,
+                        "[yellow]DNS Recon não retornou resultados.[/yellow]"
+                    )
+
+            # OUTROS MÓDULOS
             else:
-                self.call_from_thread(
-                    self.write_log,
-                    f"\n[bold red]Process finished with code {return_code}.[/bold red]"
+
+                process = subprocess.Popen(
+                    ["python", str(tool["path"])],
+                    cwd=str(BASE_DIR),
+                    stdin=subprocess.PIPE,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                    text=True,
+                    bufsize=1
                 )
+
+                self.process = process
+
+                process.stdin.close()
+
+                for line in process.stdout:
+                    if not self.running:
+                        break
+
+                    self.call_from_thread(
+                        self.write_log,
+                        line.rstrip()
+                    )
+
+                return_code = process.wait()
+
+                if return_code == 0:
+                    self.call_from_thread(
+                        self.write_log,
+                        "\n[bold green]Operation completed.[/bold green]"
+                    )
+                else:
+                    self.call_from_thread(
+                        self.write_log,
+                        f"\n[bold red]Process finished with code {return_code}.[/bold red]"
+                    )
 
         except Exception as error:
+
             self.call_from_thread(
                 self.write_log,
                 f"[red]Error: {error}[/red]"
             )
 
         finally:
+
             self.process = None
             self.running = False
 
