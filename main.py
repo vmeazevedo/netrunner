@@ -17,7 +17,6 @@ from textual.widgets import (
     Input,
 )
 
-
 BASE_DIR = Path(__file__).resolve().parent
 
 TOOLS = {
@@ -36,6 +35,10 @@ TOOLS = {
     "dns": {
         "name": "DNS Recon",
         "path": BASE_DIR / "tools" / "dns_recon" / "dns_recon.py",
+    },
+    "system": {
+        "name": "System Recon",
+        "path": BASE_DIR / "tools" / "system_recon" / "system_recon.py",
     },
 }
 
@@ -161,6 +164,7 @@ class NetRunner(App):
                         ("Net Recon", "net"),
                         ("News Recon", "news"),
                         ("DNS Recon", "dns"),
+                        ("System Recon", "system"),
                     ],
                     value="wifi",
                     id="tool"
