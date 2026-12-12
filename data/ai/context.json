@@ -1,0 +1,385 @@
+{
+    "wifi_recon": {
+        "networks": [
+            {
+                "ssid": "Apto02",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -44,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "Apto02",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -71,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "CANTINO_DO_CHURRASCO",
+                "security": "[WPA-PSK-TKIP+CCMP-128][ESS]",
+                "signal_dbm": -88,
+                "assessment": "LEGACY - WEAK",
+                "risk": "high",
+                "wps": false
+            },
+            {
+                "ssid": "Ariel-Cobertura",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -76,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "AP 03",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -80,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "_Morenos_2",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -83,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "Marcelo-2G",
+                "security": "[WPA2-PSK+FT/PSK-CCMP-128][RSN-PSK+FT/PSK-CCMP-128][ESS][WPS][MFPC]",
+                "signal_dbm": -85,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "VIVOFIBRA-8971",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -54,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "Samuel",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -52,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "lamparina",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -74,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "<hidden>",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -77,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "VIVOFIBRA-8971",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -50,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "ANDREJAQUE",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -64,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "NATAVICENTE",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK+SAE-CCMP-128][ESS][WPS][MFPC]",
+                "signal_dbm": -90,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "#CLARO-WIFI",
+                "security": "[ESS]",
+                "signal_dbm": -85,
+                "assessment": "OPEN - RISK",
+                "risk": "high",
+                "wps": false
+            },
+            {
+                "ssid": "Nunes-5G",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -84,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "Headword_Ext",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -88,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "Nunes",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -62,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "VIVOFIBRA-8971-5G",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -56,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "Camily",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][WPA-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -83,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "Nunes",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -85,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "Yuslaidis-Castillo-Reyes",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -90,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "Ariel-6",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -68,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "Samuel",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -67,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "Osmorenos",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -85,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "Bolsonaro22",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS][WPS]",
+                "signal_dbm": -91,
+                "assessment": "WPA2 - CHECK +WPS",
+                "risk": "medium",
+                "wps": true
+            },
+            {
+                "ssid": "<hidden>",
+                "security": "[WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS]",
+                "signal_dbm": -76,
+                "assessment": "WPA2 - CHECK",
+                "risk": "medium",
+                "wps": false
+            },
+            {
+                "ssid": "Mondrian",
+                "security": "[WPA-PSK-CCMP-128][WPA2-PSK-CCMP-128][RSN-PSK-CCMP-128][ESS]",
+                "signal_dbm": -86,
+                "assessment": "WPA2 - CHECK",
+                "risk": "medium",
+                "wps": false
+            }
+        ],
+        "total_networks": 28,
+        "status": "completed"
+    },
+    "network_recon": {
+        "network": "192.168.15.0/24",
+        "gateway": null,
+        "devices": 6,
+        "hosts": [
+            {
+                "ip": "192.168.15.1",
+                "mac": "Não disponível",
+                "vendor": "Desconhecido",
+                "hostname": "Sem hostname",
+                "ports": [
+                    {
+                        "port": "22",
+                        "protocol": "tcp",
+                        "service": "ssh",
+                        "version": "Dropbear sshd 2025.88 protocol 2.0"
+                    },
+                    {
+                        "port": "23",
+                        "protocol": "tcp",
+                        "service": "telnet",
+                        "version": "BusyBox telnetd"
+                    },
+                    {
+                        "port": "80",
+                        "protocol": "tcp",
+                        "service": "http",
+                        "version": "micro_httpd"
+                    }
+                ],
+                "ssh": "3072 SHA256:9XkdIfXuGxT0iGTBxaDu0R1MVhocQW/Z1bIzMTNFGWM 192.168.15.1 (RSA)\n256 SHA256:PBA+kw38UEIWYjM9431ECqJSFggqhS+55J3X0nVzlFw 192.168.15.1 (ED25519)"
+            },
+            {
+                "ip": "192.168.15.3",
+                "mac": "Não disponível",
+                "vendor": "Desconhecido",
+                "hostname": "Sem hostname",
+                "ports": [
+                    {
+                        "port": "8009",
+                        "protocol": "tcp",
+                        "service": "tcpwrapped",
+                        "version": ""
+                    }
+                ]
+            },
+            {
+                "ip": "192.168.15.4",
+                "mac": "Não disponível",
+                "vendor": "Desconhecido",
+                "hostname": "Sem hostname",
+                "ports": [
+                    {
+                        "port": "135",
+                        "protocol": "tcp",
+                        "service": "msrpc",
+                        "version": "Microsoft Windows RPC"
+                    },
+                    {
+                        "port": "139",
+                        "protocol": "tcp",
+                        "service": "netbios-ssn",
+                        "version": "Microsoft Windows netbios-ssn"
+                    },
+                    {
+                        "port": "445",
+                        "protocol": "tcp",
+                        "service": "microsoft-ds",
+                        "version": ""
+                    }
+                ]
+            },
+            {
+                "ip": "192.168.15.6",
+                "mac": "Não disponível",
+                "vendor": "Desconhecido",
+                "hostname": "Sem hostname",
+                "ports": []
+            },
+            {
+                "ip": "192.168.15.7",
+                "mac": "Não disponível",
+                "vendor": "Desconhecido",
+                "hostname": "Sem hostname",
+                "ports": []
+            },
+            {
+                "ip": "192.168.15.75",
+                "mac": "Não disponível",
+                "vendor": "Desconhecido",
+                "hostname": "Sem hostname",
+                "ports": [
+                    {
+                        "port": "80",
+                        "protocol": "tcp",
+                        "service": "http",
+                        "version": ""
+                    },
+                    {
+                        "port": "554",
+                        "protocol": "tcp",
+                        "service": "rtsp",
+                        "version": "H264DVR rtspd 1.0"
+                    }
+                ]
+            }
+        ],
+        "total_open_ports": 9,
+        "status": "completed"
+    },
+    "dns_recon": {
+        "domain": "google.com",
+        "status": "completed",
+        "records": {
+            "A": [
+                "172.217.28.142"
+            ],
+            "AAAA": [
+                "2800:3f0:4001:845::200e"
+            ],
+            "MX": [
+                "10 smtp.google.com."
+            ],
+            "NS": [
+                "ns3.google.com.",
+                "ns4.google.com.",
+                "ns1.google.com.",
+                "ns2.google.com."
+            ],
+            "CNAME": [],
+            "TXT": [
+                "\"Z29vZ2xl\"",
+                "\"work-accounts-domain-verification=Tcj6JjIMZOw2KsSEw2Nt2rLae89tN6\"",
+                "\"onetrust-domain-verification=6d685f1d41a94696ad7ef771f68993e0\"",
+                "\"google-site-verification=wD8N7i1JTNTkezJ49swvWW48f8_9xveREV4oB-0Hf5o\"",
+                "\"globalsign-smime-dv=CDYX+XFHUw2wml6/Gb8+59BsH31KzUr6c1l2BPvqKX8=\"",
+                "\"facebook-domain-verification=22rm551cu4k0ab0bxsw536tlds4h95\"",
+                "\"onetrust-domain-verification=0d477fe608074e6f9c12bca7826035cc\"",
+                "\"google-site-verification=4ibFUgB-wXLQ_S7vsXVomSTVamuOXBiVAzpR5IZ87D0\"",
+                "\"google-site-verification=TV9-DBe4R80X4v0M4U_bd_J9cpOJM0nikft0jAgjmsQ\"",
+                "\"v=spf1 include:_spf.google.com ~all\"",
+                "\"apple-domain-verification=30afIBcvSuDV2PLX\"",
+                "\"cisco-ci-domain-verification=47c38bc8c4b74b7233e9053220c1bbe76bcc1cd33c7acf7acd36cd6a5332004b\"",
+                "\"MS=E4A68B9AB2BB9670BCE15412F62916164C0B20BB\"",
+                "\"arcules-domain-verification=2R4t5G7nI6tRCo61lpxxbLksPYstxhGmtV75cpr8x9K\"",
+                "\"docusign=05958488-4752-4ef2-95eb-aa7ba8a3bd0e\""
+            ]
+        },
+        "spf": true,
+        "dmarc": true,
+        "total_records": 22,
+        "errors": []
+    }
+}

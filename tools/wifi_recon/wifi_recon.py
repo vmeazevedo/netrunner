@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 
 import subprocess
 import json
@@ -8,7 +9,41 @@ from rich.panel import Panel
 console = Console(width=38)
 
 
-def scan_wifi():
+def assess_security(security):
+
+    security = security.upper()
+
+    if not security or security == "[ESS]":
+        status = "OPEN - RISK"
+        risk = "high"
+
+    elif "WEP" in security or "TKIP" in security:
+        status = "LEGACY - WEAK"
+        risk = "high"
+
+    elif "WPA3" in security:
+        status = "WPA3"
+        risk = "low"
+
+    elif "WPA2" in security:
+        status = "WPA2 - CHECK"
+        risk = "medium"
+
+    else:
+        status = "UNKNOWN"
+        risk = "unknown"
+
+    if "WPS" in security:
+        status += " +WPS"
+
+        if risk == "low":
+            risk = "medium"
+
+    return status, risk
+
+
+def scan_wifi(display=True):
+
     result = subprocess.run(
         ["termux-wifi-scaninfo"],
         capture_output=True,
@@ -17,25 +52,32 @@ def scan_wifi():
 
     try:
         networks = json.loads(result.stdout)
+
     except json.JSONDecodeError:
-        console.print("[red]Resposta inválida da API[/red]")
-        return
+
+        if display:
+            console.print("[red]Resposta inválida da API[/red]")
+
+        return None
 
     if isinstance(networks, dict):
         networks = networks.get("scanResults", [])
 
-    console.print(Panel(
-        "[bold cyan]WIFI RECON[/bold cyan]\n"
-        "Wireless Security Scanner",
-        border_style="cyan",
-        expand=False
-    ))
+    if not isinstance(networks, list):
+        networks = []
 
-    if not networks:
-        console.print("[yellow]Nenhuma rede encontrada.[/yellow]")
-        return
+    if display:
+        console.print(Panel(
+            "[bold cyan]WIFI RECON[/bold cyan]\n"
+            "Wireless Security Scanner",
+            border_style="cyan",
+            expand=False
+        ))
+
+    inventory = []
 
     for net in networks:
+
         if not isinstance(net, dict):
             continue
 
@@ -43,36 +85,50 @@ def scan_wifi():
         security = net.get("capabilities", "").upper()
         rssi = net.get("rssi", "?")
 
-        if not security or security == "[ESS]":
-            status = "[red]OPEN - RISK[/red]"
-        elif "WEP" in security or "TKIP" in security:
-            status = "[red]LEGACY - WEAK[/red]"
-        elif "WPA3" in security:
-            status = "[green]WPA3[/green]"
-        elif "WPA2" in security:
-            status = "[yellow]WPA2 - CHECK[/yellow]"
-        else:
-            status = "[yellow]UNKNOWN[/yellow]"
+        status, risk = assess_security(security)
 
-        if "WPS" in security:
-            status += " [yellow]+WPS[/yellow]"
+        network_data = {
+            "ssid": ssid,
+            "security": security or "N/A",
+            "signal_dbm": rssi,
+            "assessment": status,
+            "risk": risk,
+            "wps": "WPS" in security
+        }
 
-        content = (
-            f"[cyan]SSID:[/cyan] {ssid}\n"
-            f"[cyan]SECURITY:[/cyan] {security or 'N/A'}\n"
-            f"[cyan]SIGNAL:[/cyan] {rssi} dBm\n"
-            f"[cyan]ASSESSMENT:[/cyan] {status}"
+        inventory.append(network_data)
+
+        if display:
+
+            content = (
+                f"[cyan]SSID:[/cyan] {ssid}\n"
+                f"[cyan]SECURITY:[/cyan] {security or 'N/A'}\n"
+                f"[cyan]SIGNAL:[/cyan] {rssi} dBm\n"
+                f"[cyan]ASSESSMENT:[/cyan] {status}"
+            )
+
+            console.print(Panel(
+                content,
+                border_style="green",
+                expand=False
+            ))
+
+    result_data = {
+        "networks": inventory,
+        "total_networks": len(inventory),
+        "status": "completed"
+    }
+
+    if display:
+
+        if not inventory:
+            console.print("[yellow]Nenhuma rede encontrada.[/yellow]")
+
+        console.print(
+            f"\n[green]Redes encontradas: {len(inventory)}[/green]"
         )
 
-        console.print(Panel(
-            content,
-            border_style="green",
-            expand=False
-        ))
-
-    console.print(
-        f"\n[green]Redes encontradas: {len(networks)}[/green]"
-    )
+    return result_data
 
 
 if __name__ == "__main__":

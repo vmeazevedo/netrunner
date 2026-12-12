@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 
 from rich.console import Console
-from rich.panel import Panel
 from rich.prompt import Prompt
+from rich.text import Text
 
 from core.ai_engine import AIEngine
+from core.ui import clear_screen
 from tools.dns_recon.dns_recon import scan_domain
 
 
@@ -12,24 +13,27 @@ console = Console()
 ai = AIEngine("AUTO")
 
 
+LOGO = r"""
+███╗   ██╗███████╗████████╗██████╗ ██╗   ██╗███╗   ██╗███╗   ██╗███████╗██████╗
+████╗  ██║██╔════╝╚══██╔══╝██╔══██╗██║   ██║████╗  ██║████╗  ██║██╔════╝██╔══██╗
+██╔██╗ ██║█████╗     ██║   ██████╔╝██║   ██╗██╔██╗ ██║██╔██╗ ██║█████╗  ██████╔╝
+██║╚██╗██║██╔══╝     ██║   ██╔══██╗██║   ██║██║╚██╗██║██║╚██╗██║██╔══╝  ██╔══██╗
+██║ ╚████║███████╗   ██║   ██║  ██║╚██████╔╝██║ ╚████║██║ ╚████║███████╗██║  ██║
+╚═╝  ╚═══╝╚══════╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝
+"""
+
+
 def banner():
-    console.clear()
-    console.print(Panel(
-        "[bold cyan]N E T R U N N E R[/bold cyan]\n"
-        "[bold white]BLACKBOX v0.1[/bold white]\n"
-        "[green]NEURAL SYSTEM ONLINE[/green]",
-        border_style="green",
-        expand=False
-    ))
-    console.print("[dim]FIELD OPERATIONS TERMINAL[/dim]\n")
+    clear_screen()
+    console.print(Text(LOGO, style="bold cyan", justify="center"))
+    console.print(
+        "[dim cyan]                         NEURAL SYSTEM ONLINE[/dim cyan]\n"
+    )
 
 
 def world_intel():
-    console.print("\n[cyan]Initializing World Intel...[/cyan]\n")
-
     from tools.news_recon.news_recon import main
     main()
-
     Prompt.ask("\n[dim]Press ENTER to return to command deck[/dim]")
 
 
@@ -47,6 +51,8 @@ def domain_intel():
 
     if result and result["status"] == "completed":
         ai.load_context("dns_recon", result)
+
+        from rich.panel import Panel
 
         console.print(Panel(
             f"[green]DOMAIN INTEL COMPLETE[/green]\n"
@@ -77,6 +83,8 @@ def neural_link():
             continue
 
         response = ai.ask(prompt)
+
+        from rich.panel import Panel
 
         console.print(
             Panel(
@@ -116,11 +124,12 @@ def main():
         )
 
         if choice == "0":
-            console.clear()
-            console.print("\n[green]NETRUNNER DISCONNECTED.[/green]")
+            clear_screen()
+            console.print(Text(LOGO, style="bold cyan", justify="center"))
+            console.print("\n[green]NETRUNNER DISCONNECTED.[/green]\n")
             break
 
-        console.clear()
+        clear_screen()
 
         if choice == "1":
             world_intel()

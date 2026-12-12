@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 
 import feedparser
@@ -14,6 +13,8 @@ from datetime import datetime
 from rich.console import Console
 from rich.panel import Panel
 from rich import box
+
+from core.ui import clear_screen
 
 console = Console(width=38)
 
@@ -220,10 +221,10 @@ def display_category(category, news, conn):
 def main():
     conn = init_db()
 
-    console.clear()
+    clear_screen()
 
     console.print(Panel(
-        "[bold cyan]NEWS RECON[/bold cyan]\n"
+        "[bold cyan]WORLD INTEL[/bold cyan]\n"
         "DAILY INTELLIGENCE SCANNER\n"
         "Tecnologia | IA | Economia | Mundo",
         border_style="cyan",

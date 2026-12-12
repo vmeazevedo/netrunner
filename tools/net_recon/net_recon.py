@@ -25,6 +25,7 @@ def run(cmd, timeout=120):
 
 
 def detect_network():
+
     result = run(["ip", "-4", "route", "show"])
 
     if result:
@@ -36,10 +37,25 @@ def detect_network():
             if match:
                 return match.group(1)
 
-    return input("Digite sua rede (ex: [REDACTED]): ")
+    return input("Digite sua rede: ")
+
+
+def detect_gateway():
+
+    result = run(["ip", "-4", "route", "show", "default"])
+
+    if result:
+        for line in result.stdout.splitlines():
+            match = re.search(r'default via (\d+\.\d+\.\d+\.\d+)', line)
+
+            if match:
+                return match.group(1)
+
+    return None
 
 
 def discover(network):
+
     console.print("\n[yellow][*] Mapeando dispositivos...[/yellow]")
 
     result = run([
@@ -53,6 +69,7 @@ def discover(network):
     hosts = []
 
     for host in root.findall("host"):
+
         status = host.find("status")
 
         if status is None or status.get("state") != "up":
@@ -67,6 +84,7 @@ def discover(network):
         }
 
         for addr in host.findall("address"):
+
             if addr.get("addrtype") == "ipv4":
                 data["ip"] = addr.get("addr")
 
@@ -80,6 +98,7 @@ def discover(network):
 
         if names is not None:
             hostname = names.find("hostname")
+
             if hostname is not None:
                 data["hostname"] = hostname.get("name")
 
@@ -90,6 +109,7 @@ def discover(network):
 
 
 def scan_ports(host):
+
     result = run([
         "nmap", "-n", "-sV", "--version-light",
         "--top-ports", "100", "-oX", "-", host["ip"]
@@ -101,6 +121,7 @@ def scan_ports(host):
     root = ET.fromstring(result.stdout)
 
     for port in root.findall(".//port"):
+
         state = port.find("state")
 
         if state is None or state.get("state") != "open":
@@ -116,7 +137,11 @@ def scan_ports(host):
         }
 
         if service is not None:
-            info["service"] = service.get("name", "Desconhecido")
+
+            info["service"] = service.get(
+                "name", "Desconhecido"
+            )
+
             info["version"] = " ".join(filter(None, [
                 service.get("product"),
                 service.get("version"),
@@ -127,7 +152,9 @@ def scan_ports(host):
 
 
 def ssh_fingerprint(host):
+
     for port in host["ports"]:
+
         if port["service"] != "ssh":
             continue
 
@@ -153,6 +180,7 @@ def ssh_fingerprint(host):
 
 
 def show_inventory(hosts):
+
     console.print("\n[bold cyan]NETWORK INVENTORY[/bold cyan]")
 
     for host in hosts:
@@ -161,7 +189,7 @@ def show_inventory(hosts):
 
         port_text = "\n".join(
             f"{p['port']}/{p['protocol']} {p['service']}"
-            + (f" - {p['version']}" if p["version"] else "")
+            + (f" - {p['version']}" if p['version'] else "")
             for p in ports
         ) or "Nenhuma identificada"
 
@@ -190,51 +218,83 @@ def show_inventory(hosts):
             ))
 
 
-def main():
-    console.print(Panel(
-        "[bold cyan]NETWORK RECON[/bold cyan]\n"
-        "Local Network Discovery & Service Scanner",
-        border_style="cyan",
-        expand=False
-    ))
+def scan_network(network=None, display=True):
 
-    network = detect_network()
+    if display:
+        console.print(Panel(
+            "[bold cyan]NETWORK RECON[/bold cyan]\n"
+            "Local Network Discovery & Service Scanner",
+            border_style="cyan",
+            expand=False
+        ))
+
+    if network is None:
+        network = detect_network()
 
     try:
         ipaddress.ip_network(network, strict=False)
     except ValueError:
-        console.print("[red]Rede inválida![/red]")
-        return
+        if display:
+            console.print("[red]Rede inválida![/red]")
+        return None
 
-    console.print(f"[cyan]Rede alvo:[/cyan] {network}")
+    gateway = detect_gateway()
+
+    if display:
+        console.print(f"[cyan]Rede alvo:[/cyan] {network}")
 
     hosts = discover(network)
 
     if not hosts:
-        console.print("[red]Nenhum dispositivo encontrado.[/red]")
-        return
+        if display:
+            console.print("[red]Nenhum dispositivo encontrado.[/red]")
+        return None
 
-    console.print(
-        f"\n[green]Encontrados {len(hosts)} dispositivos.[/green]"
-    )
+    if display:
+        console.print(
+            f"\n[green]Encontrados {len(hosts)} dispositivos.[/green]"
+        )
 
     for host in hosts:
-        console.print(f"[yellow]Investigando {host['ip']}...[/yellow]")
+
+        if display:
+            console.print(
+                f"[yellow]Investigando {host['ip']}...[/yellow]"
+            )
+
         scan_ports(host)
         ssh_fingerprint(host)
 
-    show_inventory(hosts)
+    if display:
+        show_inventory(hosts)
 
     total_ports = sum(len(h["ports"]) for h in hosts)
 
-    console.print(Panel(
-        f"Dispositivos: {len(hosts)}\n"
-        f"Portas abertas: {total_ports}\n"
-        f"Rede: {network}",
-        title="SCAN SUMMARY",
-        border_style="green",
-        expand=False
-    ))
+    result = {
+        "network": network,
+        "gateway": gateway,
+        "devices": len(hosts),
+        "hosts": hosts,
+        "total_open_ports": total_ports,
+        "status": "completed"
+    }
+
+    if display:
+        console.print(Panel(
+            f"Dispositivos: {len(hosts)}\n"
+            f"Portas abertas: {total_ports}\n"
+            f"Rede: {network}\n"
+            f"Gateway: {gateway or 'Não identificado'}",
+            title="SCAN SUMMARY",
+            border_style="green",
+            expand=False
+        ))
+
+    return result
+
+
+def main():
+    return scan_network()
 
 
 if __name__ == "__main__":
