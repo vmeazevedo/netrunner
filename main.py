@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-
 from rich.console import Console
 from rich.prompt import Prompt
 from rich.text import Text
@@ -19,7 +18,7 @@ LOGO = r"""
 ██╔██╗ ██║█████╗     ██║   ██████╔╝██║   ██╗██╔██╗ ██║██╔██╗ ██║█████╗  ██████╔╝
 ██║╚██╗██║██╔══╝     ██║   ██╔══██╗██║   ██║██║╚██╗██║██║╚██╗██║██╔══╝  ██╔══██╗
 ██║ ╚████║███████╗   ██║   ██║  ██║╚██████╔╝██║ ╚████║██║ ╚████║███████╗██║  ██║
-╚═╝  ╚═══╝╚══════╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝
+╚═╝  ╚═══╝╚══════╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝  ╚═╝  ╚═══╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝
 """
 
 
@@ -69,32 +68,6 @@ def domain_intel():
     Prompt.ask("\n[dim]Press ENTER to return to command deck[/dim]")
 
 
-def neural_link():
-    while True:
-        console.print("\n[bold green]NEURAL LINK[/bold green]")
-        console.print("[dim]Type 'back' to disconnect.[/dim]")
-
-        prompt = Prompt.ask("\n[cyan]NETRUNNER[/cyan]").strip()
-
-        if prompt.lower() in ("back", "voltar", "sair", "exit"):
-            break
-
-        if not prompt:
-            continue
-
-        response = ai.ask(prompt)
-
-        from rich.panel import Panel
-
-        console.print(
-            Panel(
-                str(response),
-                title="NEURAL LINK",
-                border_style="green"
-            )
-        )
-
-
 def system_diagnostics():
     status = ai.get_status()
 
@@ -113,13 +86,12 @@ def main():
         console.print("[bold white]COMMAND DECK[/bold white]\n")
         console.print("[cyan][1][/cyan] WORLD INTEL")
         console.print("[cyan][2][/cyan] DOMAIN INTEL")
-        console.print("[cyan][3][/cyan] NEURAL LINK")
-        console.print("[cyan][4][/cyan] SYSTEM DIAGNOSTICS")
+        console.print("[cyan][3][/cyan] SYSTEM DIAGNOSTICS")
         console.print("[red][0][/red] DISCONNECT\n")
 
         choice = Prompt.ask(
             "[bold green]BLACKBOX[/bold green]",
-            choices=["0", "1", "2", "3", "4"],
+            choices=["0", "1", "2", "3"],
             default="1"
         )
 
@@ -136,8 +108,6 @@ def main():
         elif choice == "2":
             domain_intel()
         elif choice == "3":
-            neural_link()
-        elif choice == "4":
             system_diagnostics()
 
 
