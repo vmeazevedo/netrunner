@@ -1,16 +1,17 @@
+cat > README.md <<'EOF'
 # NETRUNNER
 
 <p align="center">
   <strong>TACTICAL INTELLIGENCE & RECONNAISSANCE PLATFORM</strong>
   <br>
-  Network Reconnaissance · System Intelligence · OSINT · Neural Core
+  Network Reconnaissance · System Intelligence · OSINT · Local AI
 </p>
 
 ---
 
 NETRUNNER is a modular reconnaissance and intelligence platform built for Termux and Linux environments.
 
-Designed as a portable cyberdeck, it combines network discovery, wireless security assessment, DNS intelligence, news monitoring, system diagnostics and a contextual local AI assistant.
+Designed as a portable cyberdeck, it combines network discovery, wireless security assessment, DNS intelligence, news monitoring, system diagnostics and a modular local AI engine.
 
 ## Core Modules
 
@@ -94,7 +95,7 @@ Android and Linux system diagnostics.
 
 ## Neural Core
 
-NETRUNNER includes a modular AI architecture.
+NETRUNNER includes a modular AI architecture designed to support local intelligence and contextual analysis.
 
 ### AI Engine
 
@@ -107,7 +108,7 @@ Available modes:
 
 ### Local AI
 
-Offline rule-based assistant capable of responding to supported commands and analyzing reconnaissance results.
+Local AI engine capable of processing supported queries and reconnaissance context.
 
 ### AI Context
 
@@ -130,16 +131,20 @@ Cloud integration is currently not configured.
 
 ## Command Deck
 
-The interactive terminal interface currently provides:
+The interactive terminal interface provides three operational commands:
 
 | Command | Function |
 |---|---|
 | WORLD INTEL | News intelligence collection |
 | DOMAIN INTEL | DNS reconnaissance |
-| NEURAL LINK | Interact with the local AI |
 | SYSTEM DIAGNOSTICS | Inspect AI engine status |
+| DISCONNECT | Exit NETRUNNER |
 
-Additional reconnaissance modules are available independently.
+The Command Deck focuses on reconnaissance operations and system diagnostics.
+
+The Neural Link interactive interface is no longer part of the main menu.
+
+Additional reconnaissance modules remain independently accessible.
 
 ## Project Structure
 
@@ -170,94 +175,3 @@ NETRUNNER/
 │       └── wifi_recon.py
 ├── main.py
 └── requirements.txt
-```
-
-## Requirements
-
-- Python 3
-- Git
-- Nmap
-- Termux
-- Termux:API
-
-Python dependencies:
-
-- Rich
-- Textual
-- Feedparser
-- dnspython
-
-## Installation
-
-### Termux
-
-Install system packages:
-
-```bash
-pkg update && pkg upgrade
-pkg install python git nmap termux-api
-```
-
-Clone the repository:
-
-```bash
-git clone https://github.com/vmeazevedo/netrunner.git
-cd netrunner
-```
-
-Install Python dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Install and configure the Termux:API Android application for wireless and battery inspection features.
-
-## Execution
-
-Start the main interface:
-
-```bash
-python main.py
-```
-
-Individual reconnaissance modules can also be executed directly:
-
-```bash
-python tools/wifi_recon/wifi_recon.py
-python tools/net_recon/net_recon.py
-python tools/dns_recon/dns_recon.py
-python tools/news_recon/news_recon.py
-python tools/system_recon/system_recon.py
-```
-
-## Development Status
-
-NETRUNNER is under active development.
-
-| Component | Status |
-|---|---|
-| WiFi Recon | Implemented |
-| Net Recon | Implemented |
-| DNS Recon | Implemented |
-| News Recon | Implemented |
-| System Recon | Implemented |
-| AI Engine | Implemented |
-| Local AI | Implemented |
-| Persistent AI Context | Implemented |
-| Cloud AI | Not configured |
-| Full Command Deck Integration | In progress |
-
-## Security Notice
-
-NETRUNNER is intended for authorized security assessments, personal infrastructure monitoring and intelligence gathering.
-
-Only scan networks, devices and domains that you own or have explicit permission to assess.
-
----
-
-<p align="center">
-  <strong>NETRUNNER // NEURAL SYSTEM</strong>
-  <br>
-  <em>Observe. Analyze. Adapt.</em>
-</p>
