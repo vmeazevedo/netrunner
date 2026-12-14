@@ -372,3 +372,106 @@ pip install -r requirements.txt --upgrade
 ---
 
 **NETRUNNER — Portable Intelligence Environment**
+
+
+---
+
+# 13. NEURAL LINK — LOCAL LLM
+
+The NETRUNNER Neural Link integrates llama.cpp through the `llama-server` executable.
+
+The AIEngine automatically starts the local inference server when a model response is requested.
+
+## Termux installation
+
+```bash
+pkg install llama-cpp
+```
+
+Verify installation:
+
+```bash
+llama-server --version
+```
+
+Test executable location:
+
+```bash
+command -v llama-server
+```
+
+## Model configuration
+
+The model is downloaded automatically from Hugging Face by llama.cpp when the server starts for the first time.
+
+| Parameter | Configuration |
+|---|---|
+| Model | HauhauCS/Qwen3.5-2B-Uncensored-HauhauCS-Aggressive:Q4_K_M |
+| Runtime | llama.cpp |
+| Server | llama-server |
+| Context size | 4096 tokens |
+| Maximum context data | 2000 characters |
+| Host | 127.0.0.1 |
+| Port | 8080 |
+| Health endpoint | /health |
+| Generation endpoint | /completion |
+| Reasoning format | none |
+| Multimodal projector | disabled |
+
+## Automatic initialization
+
+No manual server startup is required.
+
+The AIEngine:
+
+1. Checks whether the local server is online.
+2. Locates the `llama-server` executable.
+3. Starts the server when necessary.
+4. Downloads the Hugging Face model on first use.
+5. Waits up to 300 seconds for initialization.
+6. Sends inference requests to the local API.
+7. Terminates its managed server during application shutdown.
+
+## Server logs
+
+```text
+logs/netrunner-llama-server.log
+```
+
+Monitor logs:
+
+```bash
+tail -f logs/netrunner-llama-server.log
+```
+
+## Manual server test
+
+```bash
+llama-server \
+  -hf "HauhauCS/Qwen3.5-2B-Uncensored-HauhauCS-Aggressive:Q4_K_M" \
+  -c 4096 \
+  --host 127.0.0.1 \
+  --port 8080 \
+  --no-mmproj \
+  --reasoning-format none
+```
+
+Check server health:
+
+```bash
+curl http://127.0.0.1:8080/health
+```
+
+Stop the manually started server with `CTRL+C`.
+
+## Important
+
+- The first model initialization requires internet access.
+- Subsequent use may rely on the locally cached model files.
+- Model download and inference require additional storage and RAM.
+- The server listens only on localhost and is not exposed to the local network.
+- The `llama-cpp` package is a Termux installation requirement.
+- Other Linux distributions must install a compatible llama.cpp build and make `llama-server` available in PATH.
+- Cloud AI is not configured by default.
+
+---
