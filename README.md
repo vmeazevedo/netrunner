@@ -1,177 +1,374 @@
-cat > README.md <<'EOF'
 # NETRUNNER
 
-<p align="center">
-  <strong>TACTICAL INTELLIGENCE & RECONNAISSANCE PLATFORM</strong>
-  <br>
-  Network Reconnaissance · System Intelligence · OSINT · Local AI
-</p>
+Portable Reconnaissance & Intelligence Platform.
+
+O NETRUNNER é um ambiente modular de reconhecimento e análise de informações, desenvolvido inicialmente para Android com Termux, mas preparado para execução em distribuições Linux.
+
+O objetivo é transformar um celular ou computador Linux em um cyberdeck portátil, com ferramentas de rede, DNS, Wi-Fi, notícias, diagnóstico de sistema e um Neural Core para análise dos dados coletados.
 
 ---
 
-NETRUNNER is a modular reconnaissance and intelligence platform built for Termux and Linux environments.
+## 1. MODULES
 
-Designed as a portable cyberdeck, it combines network discovery, wireless security assessment, DNS intelligence, news monitoring, system diagnostics and a modular local AI engine.
-
-## Core Modules
-
-### 1. WiFi Recon
-
-Wireless network discovery and security assessment using Termux:API.
-
-- SSID identification
-- Security protocol detection
-- Signal strength inspection
-- Open network detection
-- WEP and TKIP identification
-- WPA2 and WPA3 classification
-- WPS detection
-
-### 2. Net Recon
-
-Local network discovery and service reconnaissance powered by Nmap.
-
-- Automatic network detection
-- Gateway identification
-- Live host discovery
-- IP and MAC inventory
-- Vendor and hostname identification
-- Open port discovery
-- Service and version detection
-- SSH fingerprint collection
-
-### 3. DNS Recon
-
-Domain intelligence and DNS record inspection.
-
-Supported records:
-- A
-- AAAA
-- MX
-- NS
-- CNAME
-- TXT
-
-Security checks:
-- SPF detection
-- DMARC detection
-- DNS query error tracking
-- Record inventory and summary
-
-### 4. News Recon
-
-RSS-based intelligence monitoring using Google News RSS.
-
-Monitoring categories:
-- Artificial Intelligence
-- Technology
-- Economy
-- World
-- Cybersecurity
-
-Features:
-- Multiple search queries per category
-- News deduplication
-- Source and publication date extraction
-- Article links
-- SQLite historical database
-- New article identification
-
-### 5. System Recon
-
-Android and Linux system diagnostics.
-
-- CPU architecture and utilization
-- CPU core count
-- Memory usage
-- Storage capacity
-- Battery status and health
-- Android version and SDK
-- Device manufacturer and model
-- Kernel information
-- System uptime
-- Network interfaces
-- Running processes
-
-## Neural Core
-
-NETRUNNER includes a modular AI architecture designed to support local intelligence and contextual analysis.
-
-### AI Engine
-
-Central interface responsible for AI mode selection and context management.
-
-Available modes:
-- `AUTO`
-- `LOCAL`
-- `CLOUD`
-
-### Local AI
-
-Local AI engine capable of processing supported queries and reconnaissance context.
-
-### AI Context
-
-Persistent context storage using JSON.
-
-Location:
-
-`data/ai/context.json`
-
-The context engine supports:
-- Loading reconnaissance data
-- Saving collected information
-- Retrieving module context
-- Clearing stored context
-- Persistent data across sessions
-
-### Cloud AI
-
-Cloud integration is currently not configured.
-
-## Command Deck
-
-The interactive terminal interface provides three operational commands:
-
-| Command | Function |
+| Module | Function |
 |---|---|
-| WORLD INTEL | News intelligence collection |
-| DOMAIN INTEL | DNS reconnaissance |
-| SYSTEM DIAGNOSTICS | Inspect AI engine status |
-| DISCONNECT | Exit NETRUNNER |
+| WiFi Recon | Reconhecimento de redes Wi-Fi |
+| Net Recon | Descoberta de dispositivos, portas e serviços |
+| DNS Recon | Consulta e análise de registros DNS |
+| News Recon | Coleta e organização de notícias |
+| System Recon | Diagnóstico do sistema |
+| Neural Core | Interpretação dos dados coletados |
+| Command Deck | Interface principal de operação |
 
-The Command Deck focuses on reconnaissance operations and system diagnostics.
+---
 
-The Neural Link interactive interface is no longer part of the main menu.
+## 2. REQUIREMENTS
 
-Additional reconnaissance modules remain independently accessible.
+### Python
 
-## Project Structure
+Python 3.10 ou superior.
+
+Dependências Python:
+
+- rich
+- textual
+- feedparser
+- dnspython
+
+Ferramentas externas:
+
+- Nmap
+- Dig
+- OpenSSH
+- Git
+- cURL
+
+---
+
+# 3. INSTALLATION — TERMUX
+
+## Step 1 — Install Termux
+
+Instale o Termux pela F-Droid:
+
+https://f-droid.org/packages/com.termux/
+
+Instale também o Termux:API:
+
+https://f-droid.org/packages/com.termux.api/
+
+As duas aplicações devem ter a mesma origem de instalação.
+
+## Step 2 — Update system
+
+```bash
+pkg update && pkg upgrade -y
+```
+
+## Step 3 — Install dependencies
+
+```bash
+pkg install -y python git curl nmap dnsutils openssh termux-api
+```
+
+## Step 4 — Clone repository
+
+```bash
+git clone https://github.com/SEU-USUARIO/netrunner.git
+cd netrunner
+```
+
+Substitua a URL acima pelo endereço real do repositório.
+
+## Step 5 — Install Python dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+## Step 6 — Initialize
+
+```bash
+python main.py
+```
+
+---
+
+# 4. INSTALLATION — DEBIAN / UBUNTU / KALI
+
+## Step 1 — Update system
+
+```bash
+sudo apt update && sudo apt upgrade -y
+```
+
+## Step 2 — Install dependencies
+
+```bash
+sudo apt install -y python3 python3-pip python3-venv git curl nmap dnsutils openssh-server
+```
+
+## Step 3 — Clone repository
+
+```bash
+git clone https://github.com/SEU-USUARIO/netrunner.git
+cd netrunner
+```
+
+Substitua a URL pelo endereço real do repositório.
+
+## Step 4 — Create virtual environment
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+## Step 5 — Install Python dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+## Step 6 — Initialize
+
+```bash
+python main.py
+```
+
+---
+
+# 5. INSTALLATION — ARCH LINUX
+
+## Step 1 — Update system
+
+```bash
+sudo pacman -Syu
+```
+
+## Step 2 — Install dependencies
+
+```bash
+sudo pacman -S --needed python python-pip python-virtualenv git curl nmap bind openssh
+```
+
+## Step 3 — Clone repository
+
+```bash
+git clone https://github.com/SEU-USUARIO/netrunner.git
+cd netrunner
+```
+
+## Step 4 — Create virtual environment
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+## Step 5 — Install Python dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+## Step 6 — Initialize
+
+```bash
+python main.py
+```
+
+---
+
+# 6. SSH ACCESS
+
+O NETRUNNER pode ser administrado remotamente por SSH utilizando aplicações como Termius.
+
+### Termux
+
+Instale o OpenSSH:
+
+```bash
+pkg install openssh
+```
+
+Defina a senha do usuário:
+
+```bash
+passwd
+```
+
+Inicie o servidor:
+
+```bash
+sshd
+```
+
+O Termux utiliza a porta 8022 por padrão.
+
+Descubra o usuário:
+
+```bash
+whoami
+```
+
+Descubra o IP:
+
+```bash
+ip -br addr
+```
+
+### Termius
+
+Crie um novo Host com:
+
+- Address: IP do dispositivo
+- Port: 8022
+- Username: resultado de `whoami`
+- Password: senha configurada anteriormente
+
+### Linux
+
+Instale e inicie o serviço SSH:
+
+Debian / Ubuntu / Kali:
+
+```bash
+sudo systemctl enable --now ssh
+```
+
+Arch Linux:
+
+```bash
+sudo systemctl enable --now sshd
+```
+
+Consulte o endereço IP:
+
+```bash
+hostname -I
+```
+
+A porta padrão é 22.
+
+---
+
+# 7. ANDROID CONFIGURATION
+
+No Android, permita o acesso do Termux à localização e aos dispositivos próximos quando solicitado pelo sistema.
+
+O módulo WiFi Recon utiliza o Termux:API para obter informações da conexão e das redes disponíveis.
+
+Algumas funções dependem das permissões e das limitações impostas pela versão do Android.
+
+Os módulos de bateria, armazenamento e informações específicas do Android não possuem equivalência direta em distribuições Linux convencionais.
+
+---
+
+# 8. PROJECT STRUCTURE
 
 ```text
-NETRUNNER/
+netrunner/
+│
 ├── core/
-│   ├── __init__.py
-│   ├── ai_engine.py
-│   ├── ai_local.py
 │   ├── ai_cloud.py
 │   ├── ai_context.py
+│   ├── ai_engine.py
+│   ├── ai_local.py
 │   └── ui.py
+│
 ├── data/
 │   ├── ai/
 │   │   └── context.json
 │   └── news_recon/
 │       └── news_recon.db
+│
+├── logs/
+│
 ├── tools/
 │   ├── dns_recon/
-│   │   └── dns_recon.py
 │   ├── net_recon/
-│   │   └── net_recon.py
 │   ├── news_recon/
-│   │   └── news_recon.py
 │   ├── system_recon/
-│   │   └── system_recon.py
 │   └── wifi_recon/
-│       └── wifi_recon.py
+│
 ├── main.py
-└── requirements.txt
+├── requirements.txt
+└── README.md
+```
+
+---
+
+# 9. NEURAL CORE
+
+O Neural Core é responsável por centralizar o contexto das operações e permitir consultas sobre os dados coletados.
+
+O sistema possui:
+
+- AI Engine
+- Local AI
+- Context Manager
+- Cloud AI interface
+
+O contexto é armazenado em:
+
+```text
+data/ai/context.json
+```
+
+O mecanismo Local AI atual utiliza Python para interpretar os dados de reconhecimento e responder a consultas.
+
+A interface Cloud AI está preparada, mas depende de configuração externa.
+
+---
+
+# 10. OPERATION
+
+Inicie o ambiente:
+
+```bash
+cd ~/netrunner
+python main.py
+```
+
+O Command Deck disponibiliza:
+
+- WORLD INTEL
+- DOMAIN INTEL
+- SYSTEM DIAGNOSTICS
+- DISCONNECT
+
+---
+
+# 11. UPDATE
+
+Para atualizar o repositório:
+
+```bash
+cd ~/netrunner
+git pull
+```
+
+Para atualizar as dependências:
+
+```bash
+pip install -r requirements.txt --upgrade
+```
+
+---
+
+# 12. NOTES
+
+- O projeto foi desenvolvido inicialmente no Termux.
+- Algumas funcionalidades são específicas do Android.
+- A execução em Linux convencional depende das ferramentas disponíveis no sistema.
+- O Nmap deve ser utilizado somente em redes e dispositivos nos quais você possui autorização para realizar testes.
+- Os arquivos de contexto e bancos SQLite podem conter dados coletados durante as operações. Preserve-os ao migrar uma instalação, caso queira manter o histórico.
+- Não compartilhe senhas, chaves SSH ou informações privadas no repositório.
+
+---
+
+**NETRUNNER — Portable Intelligence Environment**
